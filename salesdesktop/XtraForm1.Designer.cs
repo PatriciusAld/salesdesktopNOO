@@ -88,6 +88,8 @@ namespace salesdesktop
             this.label22 = new System.Windows.Forms.Label();
             this.label23 = new System.Windows.Forms.Label();
             this.talamatktp = new DevExpress.XtraEditors.MemoEdit();
+            this.tproduk = new DevExpress.XtraEditors.TextEdit();
+            this.label24 = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this.tnopengajuan.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.tkodetoko.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.tnamatoko.Properties)).BeginInit();
@@ -118,6 +120,7 @@ namespace salesdesktop
             ((System.ComponentModel.ISupportInitialize)(this.tpribadi.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.tnamaktp.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.talamatktp.Properties)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.tproduk.Properties)).BeginInit();
             this.SuspendLayout();
             // 
             // tnopengajuan
@@ -131,15 +134,16 @@ namespace salesdesktop
             // label2
             // 
             this.label2.AutoSize = true;
-            this.label2.Location = new System.Drawing.Point(61, 97);
+            this.label2.Location = new System.Drawing.Point(61, 120);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(64, 13);
             this.label2.TabIndex = 2;
             this.label2.Text = "Kode Toko :";
+            this.label2.Click += new System.EventHandler(this.label2_Click);
             // 
             // tkodetoko
             // 
-            this.tkodetoko.Location = new System.Drawing.Point(129, 94);
+            this.tkodetoko.Location = new System.Drawing.Point(129, 117);
             this.tkodetoko.Name = "tkodetoko";
             this.tkodetoko.Properties.Appearance.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(255)))), ((int)(((byte)(192)))));
             this.tkodetoko.Properties.Appearance.Options.UseBackColor = true;
@@ -150,7 +154,7 @@ namespace salesdesktop
             // 
             // tnamatoko
             // 
-            this.tnamatoko.Location = new System.Drawing.Point(129, 120);
+            this.tnamatoko.Location = new System.Drawing.Point(129, 143);
             this.tnamatoko.Name = "tnamatoko";
             this.tnamatoko.Properties.Appearance.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(255)))), ((int)(((byte)(192)))));
             this.tnamatoko.Properties.Appearance.Options.UseBackColor = true;
@@ -161,7 +165,7 @@ namespace salesdesktop
             // label3
             // 
             this.label3.AutoSize = true;
-            this.label3.Location = new System.Drawing.Point(84, 123);
+            this.label3.Location = new System.Drawing.Point(84, 146);
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(41, 13);
             this.label3.TabIndex = 4;
@@ -187,7 +191,7 @@ namespace salesdesktop
             // label5
             // 
             this.label5.AutoSize = true;
-            this.label5.Location = new System.Drawing.Point(78, 164);
+            this.label5.Location = new System.Drawing.Point(78, 187);
             this.label5.Name = "label5";
             this.label5.Size = new System.Drawing.Size(47, 13);
             this.label5.TabIndex = 8;
@@ -195,7 +199,7 @@ namespace salesdesktop
             // 
             // talamattoko
             // 
-            this.talamattoko.Location = new System.Drawing.Point(129, 161);
+            this.talamattoko.Location = new System.Drawing.Point(129, 184);
             this.talamattoko.Name = "talamattoko";
             this.talamattoko.Properties.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper;
             this.talamattoko.Size = new System.Drawing.Size(217, 54);
@@ -203,7 +207,7 @@ namespace salesdesktop
             // 
             // tnotelp
             // 
-            this.tnotelp.Location = new System.Drawing.Point(129, 299);
+            this.tnotelp.Location = new System.Drawing.Point(129, 322);
             this.tnotelp.Name = "tnotelp";
             this.tnotelp.Size = new System.Drawing.Size(273, 20);
             this.tnotelp.TabIndex = 4;
@@ -211,7 +215,7 @@ namespace salesdesktop
             // label6
             // 
             this.label6.AutoSize = true;
-            this.label6.Location = new System.Drawing.Point(62, 302);
+            this.label6.Location = new System.Drawing.Point(62, 325);
             this.label6.Name = "label6";
             this.label6.Size = new System.Drawing.Size(63, 13);
             this.label6.TabIndex = 10;
@@ -219,7 +223,7 @@ namespace salesdesktop
             // 
             // tpemilik
             // 
-            this.tpemilik.Location = new System.Drawing.Point(129, 325);
+            this.tpemilik.Location = new System.Drawing.Point(129, 348);
             this.tpemilik.Name = "tpemilik";
             this.tpemilik.Properties.ReadOnly = true;
             this.tpemilik.Size = new System.Drawing.Size(273, 20);
@@ -228,7 +232,7 @@ namespace salesdesktop
             // label7
             // 
             this.label7.AutoSize = true;
-            this.label7.Location = new System.Drawing.Point(50, 328);
+            this.label7.Location = new System.Drawing.Point(50, 351);
             this.label7.Name = "label7";
             this.label7.Size = new System.Drawing.Size(75, 13);
             this.label7.TabIndex = 12;
@@ -237,7 +241,7 @@ namespace salesdesktop
             // label8
             // 
             this.label8.AutoSize = true;
-            this.label8.Location = new System.Drawing.Point(40, 497);
+            this.label8.Location = new System.Drawing.Point(40, 520);
             this.label8.Name = "label8";
             this.label8.Size = new System.Drawing.Size(85, 13);
             this.label8.TabIndex = 14;
@@ -245,7 +249,7 @@ namespace salesdesktop
             // 
             // tklasifikasi
             // 
-            this.tklasifikasi.Location = new System.Drawing.Point(129, 494);
+            this.tklasifikasi.Location = new System.Drawing.Point(129, 517);
             this.tklasifikasi.Name = "tklasifikasi";
             this.tklasifikasi.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
             new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
@@ -261,7 +265,7 @@ namespace salesdesktop
             // label9
             // 
             this.label9.AutoSize = true;
-            this.label9.Location = new System.Drawing.Point(38, 570);
+            this.label9.Location = new System.Drawing.Point(38, 593);
             this.label9.Name = "label9";
             this.label9.Size = new System.Drawing.Size(87, 13);
             this.label9.TabIndex = 16;
@@ -269,7 +273,7 @@ namespace salesdesktop
             // 
             // thari
             // 
-            this.thari.Location = new System.Drawing.Point(129, 567);
+            this.thari.Location = new System.Drawing.Point(129, 590);
             this.thari.Name = "thari";
             this.thari.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
             new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
@@ -286,7 +290,7 @@ namespace salesdesktop
             // 
             // tlimit
             // 
-            this.tlimit.Location = new System.Drawing.Point(129, 542);
+            this.tlimit.Location = new System.Drawing.Point(129, 565);
             this.tlimit.Name = "tlimit";
             this.tlimit.Properties.Mask.EditMask = "n0";
             this.tlimit.Properties.Mask.MaskType = DevExpress.XtraEditors.Mask.MaskType.Numeric;
@@ -297,7 +301,7 @@ namespace salesdesktop
             // label10
             // 
             this.label10.AutoSize = true;
-            this.label10.Location = new System.Drawing.Point(64, 545);
+            this.label10.Location = new System.Drawing.Point(64, 568);
             this.label10.Name = "label10";
             this.label10.Size = new System.Drawing.Size(61, 13);
             this.label10.TabIndex = 18;
@@ -305,7 +309,7 @@ namespace salesdesktop
             // 
             // tcall
             // 
-            this.tcall.Location = new System.Drawing.Point(352, 542);
+            this.tcall.Location = new System.Drawing.Point(352, 565);
             this.tcall.Name = "tcall";
             this.tcall.Properties.Mask.EditMask = "n0";
             this.tcall.Properties.Mask.MaskType = DevExpress.XtraEditors.Mask.MaskType.Numeric;
@@ -316,7 +320,7 @@ namespace salesdesktop
             // label11
             // 
             this.label11.AutoSize = true;
-            this.label11.Location = new System.Drawing.Point(280, 545);
+            this.label11.Location = new System.Drawing.Point(280, 568);
             this.label11.Name = "label11";
             this.label11.Size = new System.Drawing.Size(66, 13);
             this.label11.TabIndex = 20;
@@ -338,6 +342,7 @@ namespace salesdesktop
             this.label12.Size = new System.Drawing.Size(39, 13);
             this.label12.TabIndex = 22;
             this.label12.Text = "Sales :";
+            this.label12.Click += new System.EventHandler(this.label12_Click);
             // 
             // label13
             // 
@@ -399,7 +404,7 @@ namespace salesdesktop
             // 
             // label15
             // 
-            this.label15.Location = new System.Drawing.Point(45, 595);
+            this.label15.Location = new System.Drawing.Point(45, 618);
             this.label15.Name = "label15";
             this.label15.Size = new System.Drawing.Size(80, 40);
             this.label15.TabIndex = 34;
@@ -408,7 +413,7 @@ namespace salesdesktop
             // 
             // talamatmap
             // 
-            this.talamatmap.Location = new System.Drawing.Point(129, 593);
+            this.talamatmap.Location = new System.Drawing.Point(129, 616);
             this.talamatmap.Name = "talamatmap";
             this.talamatmap.Properties.ReadOnly = true;
             this.talamatmap.Size = new System.Drawing.Size(273, 49);
@@ -429,7 +434,7 @@ namespace salesdesktop
             this.btsimpan.Appearance.Font = new System.Drawing.Font("Tahoma", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btsimpan.Appearance.Options.UseFont = true;
             this.btsimpan.ImageOptions.Image = ((System.Drawing.Image)(resources.GetObject("btsimpan.ImageOptions.Image")));
-            this.btsimpan.Location = new System.Drawing.Point(151, 656);
+            this.btsimpan.Location = new System.Drawing.Point(151, 679);
             this.btsimpan.Name = "btsimpan";
             this.btsimpan.Size = new System.Drawing.Size(193, 42);
             this.btsimpan.TabIndex = 37;
@@ -439,7 +444,7 @@ namespace salesdesktop
             // label1
             // 
             this.label1.AutoSize = true;
-            this.label1.Location = new System.Drawing.Point(57, 224);
+            this.label1.Location = new System.Drawing.Point(57, 247);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(67, 13);
             this.label1.TabIndex = 38;
@@ -447,7 +452,7 @@ namespace salesdesktop
             // 
             // tkelurahan
             // 
-            this.tkelurahan.Location = new System.Drawing.Point(129, 222);
+            this.tkelurahan.Location = new System.Drawing.Point(129, 245);
             this.tkelurahan.Name = "tkelurahan";
             this.tkelurahan.Properties.Appearance.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(255)))), ((int)(((byte)(192)))));
             this.tkelurahan.Properties.Appearance.Options.UseBackColor = true;
@@ -490,6 +495,7 @@ namespace salesdesktop
             this.tmaps.Size = new System.Drawing.Size(528, 423);
             this.tmaps.TabIndex = 42;
             this.tmaps.Zoom = 0D;
+            this.tmaps.Load += new System.EventHandler(this.tmaps_Load);
             this.tmaps.DoubleClick += new System.EventHandler(this.tmaps_DoubleClick);
             // 
             // label17
@@ -504,7 +510,7 @@ namespace salesdesktop
             // 
             // tpropinsi
             // 
-            this.tpropinsi.Location = new System.Drawing.Point(129, 273);
+            this.tpropinsi.Location = new System.Drawing.Point(129, 296);
             this.tpropinsi.Name = "tpropinsi";
             this.tpropinsi.Properties.ReadOnly = true;
             this.tpropinsi.Size = new System.Drawing.Size(273, 20);
@@ -512,7 +518,7 @@ namespace salesdesktop
             // 
             // tkabupaten
             // 
-            this.tkabupaten.Location = new System.Drawing.Point(129, 247);
+            this.tkabupaten.Location = new System.Drawing.Point(129, 270);
             this.tkabupaten.Name = "tkabupaten";
             this.tkabupaten.Properties.ReadOnly = true;
             this.tkabupaten.Size = new System.Drawing.Size(273, 20);
@@ -520,7 +526,7 @@ namespace salesdesktop
             // 
             // cekunlimited
             // 
-            this.cekunlimited.Location = new System.Drawing.Point(129, 521);
+            this.cekunlimited.Location = new System.Drawing.Point(129, 544);
             this.cekunlimited.Name = "cekunlimited";
             this.cekunlimited.Properties.Appearance.Font = new System.Drawing.Font("Tahoma", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.cekunlimited.Properties.Appearance.Options.UseFont = true;
@@ -567,7 +573,7 @@ namespace salesdesktop
             // tmode
             // 
             this.tmode.EditValue = "NOO BARU";
-            this.tmode.Location = new System.Drawing.Point(129, 68);
+            this.tmode.Location = new System.Drawing.Point(129, 91);
             this.tmode.Name = "tmode";
             this.tmode.Properties.Appearance.Font = new System.Drawing.Font("Tahoma", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.tmode.Properties.Appearance.Options.UseFont = true;
@@ -579,7 +585,7 @@ namespace salesdesktop
             // label18
             // 
             this.label18.AutoSize = true;
-            this.label18.Location = new System.Drawing.Point(65, 71);
+            this.label18.Location = new System.Drawing.Point(65, 94);
             this.label18.Name = "label18";
             this.label18.Size = new System.Drawing.Size(60, 13);
             this.label18.TabIndex = 54;
@@ -589,7 +595,7 @@ namespace salesdesktop
             // 
             this.simpleButton2.ImageOptions.Image = ((System.Drawing.Image)(resources.GetObject("simpleButton2.ImageOptions.Image")));
             this.simpleButton2.ImageOptions.Location = DevExpress.XtraEditors.ImageLocation.MiddleCenter;
-            this.simpleButton2.Location = new System.Drawing.Point(365, 94);
+            this.simpleButton2.Location = new System.Drawing.Point(365, 117);
             this.simpleButton2.Name = "simpleButton2";
             this.simpleButton2.Size = new System.Drawing.Size(37, 20);
             this.simpleButton2.TabIndex = 56;
@@ -600,7 +606,7 @@ namespace salesdesktop
             // 
             this.label19.AutoSize = true;
             this.label19.Font = new System.Drawing.Font("Tahoma", 8.25F, System.Drawing.FontStyle.Italic, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label19.Location = new System.Drawing.Point(124, 142);
+            this.label19.Location = new System.Drawing.Point(124, 165);
             this.label19.Name = "label19";
             this.label19.Size = new System.Drawing.Size(230, 13);
             this.label19.TabIndex = 57;
@@ -616,7 +622,7 @@ namespace salesdesktop
             // 
             // button1
             // 
-            this.button1.Location = new System.Drawing.Point(352, 168);
+            this.button1.Location = new System.Drawing.Point(352, 191);
             this.button1.Name = "button1";
             this.button1.Size = new System.Drawing.Size(50, 39);
             this.button1.TabIndex = 59;
@@ -626,7 +632,7 @@ namespace salesdesktop
             // 
             // tnoktp
             // 
-            this.tnoktp.Location = new System.Drawing.Point(129, 351);
+            this.tnoktp.Location = new System.Drawing.Point(129, 374);
             this.tnoktp.Name = "tnoktp";
             this.tnoktp.Size = new System.Drawing.Size(273, 20);
             this.tnoktp.TabIndex = 60;
@@ -635,7 +641,7 @@ namespace salesdesktop
             // label20
             // 
             this.label20.AutoSize = true;
-            this.label20.Location = new System.Drawing.Point(71, 354);
+            this.label20.Location = new System.Drawing.Point(71, 377);
             this.label20.Name = "label20";
             this.label20.Size = new System.Drawing.Size(52, 13);
             this.label20.TabIndex = 61;
@@ -644,7 +650,7 @@ namespace salesdesktop
             // 
             // tpribadi
             // 
-            this.tpribadi.Location = new System.Drawing.Point(129, 468);
+            this.tpribadi.Location = new System.Drawing.Point(129, 491);
             this.tpribadi.Name = "tpribadi";
             this.tpribadi.Size = new System.Drawing.Size(273, 20);
             this.tpribadi.TabIndex = 62;
@@ -653,7 +659,7 @@ namespace salesdesktop
             // label21
             // 
             this.label21.AutoSize = true;
-            this.label21.Location = new System.Drawing.Point(31, 471);
+            this.label21.Location = new System.Drawing.Point(31, 494);
             this.label21.Name = "label21";
             this.label21.Size = new System.Drawing.Size(93, 13);
             this.label21.TabIndex = 63;
@@ -662,7 +668,7 @@ namespace salesdesktop
             // 
             // tnamaktp
             // 
-            this.tnamaktp.Location = new System.Drawing.Point(129, 378);
+            this.tnamaktp.Location = new System.Drawing.Point(129, 401);
             this.tnamaktp.Name = "tnamaktp";
             this.tnamaktp.Size = new System.Drawing.Size(273, 20);
             this.tnamaktp.TabIndex = 64;
@@ -670,7 +676,7 @@ namespace salesdesktop
             // label22
             // 
             this.label22.AutoSize = true;
-            this.label22.Location = new System.Drawing.Point(58, 381);
+            this.label22.Location = new System.Drawing.Point(58, 404);
             this.label22.Name = "label22";
             this.label22.Size = new System.Drawing.Size(66, 13);
             this.label22.TabIndex = 65;
@@ -679,7 +685,7 @@ namespace salesdesktop
             // label23
             // 
             this.label23.AutoSize = true;
-            this.label23.Location = new System.Drawing.Point(50, 411);
+            this.label23.Location = new System.Drawing.Point(50, 434);
             this.label23.Name = "label23";
             this.label23.Size = new System.Drawing.Size(75, 13);
             this.label23.TabIndex = 67;
@@ -687,11 +693,29 @@ namespace salesdesktop
             // 
             // talamatktp
             // 
-            this.talamatktp.Location = new System.Drawing.Point(129, 408);
+            this.talamatktp.Location = new System.Drawing.Point(129, 431);
             this.talamatktp.Name = "talamatktp";
             this.talamatktp.Properties.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper;
             this.talamatktp.Size = new System.Drawing.Size(273, 54);
             this.talamatktp.TabIndex = 66;
+            // 
+            // tproduk
+            // 
+            this.tproduk.Location = new System.Drawing.Point(129, 65);
+            this.tproduk.Name = "tproduk";
+            this.tproduk.Properties.ReadOnly = true;
+            this.tproduk.Size = new System.Drawing.Size(273, 20);
+            this.tproduk.TabIndex = 69;
+            // 
+            // label24
+            // 
+            this.label24.AutoSize = true;
+            this.label24.Location = new System.Drawing.Point(79, 68);
+            this.label24.Name = "label24";
+            this.label24.Size = new System.Drawing.Size(47, 13);
+            this.label24.TabIndex = 68;
+            this.label24.Text = "Produk :";
+            this.label24.Click += new System.EventHandler(this.label24_Click);
             // 
             // XtraForm1
             // 
@@ -699,6 +723,8 @@ namespace salesdesktop
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.AutoScroll = true;
             this.ClientSize = new System.Drawing.Size(956, 728);
+            this.Controls.Add(this.tproduk);
+            this.Controls.Add(this.label24);
             this.Controls.Add(this.label23);
             this.Controls.Add(this.talamatktp);
             this.Controls.Add(this.tnamaktp);
@@ -794,6 +820,7 @@ namespace salesdesktop
             ((System.ComponentModel.ISupportInitialize)(this.tpribadi.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.tnamaktp.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.talamatktp.Properties)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.tproduk.Properties)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -858,5 +885,7 @@ namespace salesdesktop
         private System.Windows.Forms.Label label22;
         private System.Windows.Forms.Label label23;
         private DevExpress.XtraEditors.MemoEdit talamatktp;
+        private DevExpress.XtraEditors.TextEdit tproduk;
+        private System.Windows.Forms.Label label24;
     }
 }
