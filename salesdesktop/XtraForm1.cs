@@ -115,6 +115,7 @@ namespace salesdesktop
                                 ttglpengajuan.EditValue = myclass.ConvertDateToString(drdd["tglpengajuan"].ToString(), "dmyhms");
                                 tnopengajuan.EditValue = drdd["nopengajuan"].ToString();
                                 tsales.EditValue = drdd["sales"].ToString();
+                                tproduk.EditValue = drdd["produk_handle"].ToString();
                                 tnamatoko.EditValue = drdd["namatoko"].ToString();
                                 talamattoko.EditValue = drdd["alamattoko"].ToString();
                                 tnotelp.EditValue = drdd["notelp"].ToString();
@@ -354,10 +355,6 @@ namespace salesdesktop
 
                     }
 
-
-
-                   
-
                     var url = string.Format("{0}/updatenooupload", classapi.geturlapi());
 
 
@@ -374,6 +371,7 @@ namespace salesdesktop
                     dynamicJson.kodetoko = tkodetoko.EditValue.ToString().ToUpper().Trim();
                     dynamicJson.fotoktp_url =  fotoktp_url;
                     dynamicJson.nama = tnamatoko.EditValue.ToString().ToUpper().Trim();
+                    dynamicJson.produk_handle = tproduk.EditValue.ToString().ToUpper().Trim();
                     dynamicJson.alamat = talamattoko.EditValue.ToString().ToUpper().Trim();
                     dynamicJson.notelp = tnotelp.EditValue.ToString().ToUpper().Trim();
                     dynamicJson.noktp = tnoktp.EditValue.ToString().ToUpper().Trim();
@@ -407,7 +405,7 @@ namespace salesdesktop
                                 string namaToko = readerSync["NamaToko"].ToString().ToUpper().Trim();
                                 if (namaToko == "ALFAMIDI")
                                 {
-                                    kdPajakTemp = "ALFAMIDI"; // Gunakan kdPajakTemp
+                                    kdPajakTemp = "ALFAMIDI"; 
                                 }
                                 else if (dynamicJson.klastoko == "MM INDO")
                                 {
@@ -497,45 +495,74 @@ namespace salesdesktop
 
                             if (noomodenew)
                             {
-
-                                String sql = String.Format(@"insert into WTL2020_m1company.Shared.Customers (BusinessPartnerId,SalesmanId,
-                                OriginalSalesmanId,CustomerCategoryId,CustCategoryId1,
-                                CustCategoryId2,CustCategoryId3,Area1,Area2,Area3,AreaId,CreditLimitUnlimited,CreditLimit,
-                                CreditWarningPercentage,IsActive,TaxID,DepartmentId,BillingAddressID,ShippingAddressID,CreditUsed)
-                                values('{0}','{1}','{1}','{2}','{2}','{3}','{4}','{5}','{6}','{7}','{8}',{9},{10},80,1,'PPN OUT 11%','UMUM','ADDRESS','ADDRESS',0)",
-                                tkodetoko.EditValue.ToString().ToUpper().Trim(), kdsales, custcategori1, custcategori2, custcategori3,
-                                idprop, idkab, tkelurahan.EditValue.ToString().Trim(), tkelurahan.EditValue.ToString().Trim(), unlimited, limit.ToString().Replace(",", "."));
-
-                                String sqladdres = String.Format(@"insert into WTL2020_m1company.Shared.BusinessAddresses 
-                                ([BusinessPartnerId],[Address],[PersonToContact1],
-                                [Phone1],[AliasName],[IsPrimary],[AddressId],[IsActive],[City],[Country])
-                                values ('{0}','{1}','{2}','{3}','{4}',1,'ADDRESS',0,'-','{5}')",
-                                        tkodetoko.EditValue.ToString().ToUpper().Trim(), talamattoko.EditValue.ToString().ToUpper().Trim(),
-                                        tpemilik.EditValue.ToString().ToUpper().Trim(), tnotelp.EditValue.ToString().ToUpper().Trim(),
-                                        tnamatoko.EditValue.ToString().ToUpper().Trim(), ttglpengajuan.EditValue.ToString());
-
-                                String sqlper = String.Format(@" insert into WTL2020_m1company.Shared.BusinessPartners (BusinessPartnerId,
-                                Name,PaymentTermId,IsActive)
-                                values('{0}','{1}','KREDIT30',1)",
-                                    tkodetoko.EditValue.ToString().ToUpper().Trim(), tnamatoko.EditValue.ToString().ToUpper().Trim());
-
-
-                                using (OleDbCommand cmd = new OleDbCommand(sql, cn))
+                                using (OleDbTransaction trx = cn.BeginTransaction())
                                 {
-                                    cmd.ExecuteNonQuery();
-                                }
+                                    try
+                                    {
+                                        // SQL INSERT
+                                        String sql = String.Format(@"INSERT INTO WTL2020_m1company.Shared.Customers (BusinessPartnerId, SalesmanId, OriginalSalesmanId, CustomerCategoryId, CustCategoryId1, CustCategoryId2, CustCategoryId3,Area1, Area2, Area3, AreaId, CreditLimitUnlimited, CreditLimit, CreditWarningPercentage, IsActive, TaxID, DepartmentId,BillingAddressID, ShippingAddressID, CreditUsed)
+                                        VALUES ('{0}','{1}','{1}','{2}','{2}','{3}','{4}','{5}','{6}','{7}','{8}',{9},{10},80,1,'PPN OUT 11%','UMUM','ADDRESS','ADDRESS',0)",
+                                            tkodetoko.EditValue.ToString().ToUpper().Trim(), kdsales,
+                                            custcategori1, custcategori2, custcategori3,
+                                            idprop, idkab, tkelurahan.EditValue.ToString().Trim(),
+                                            tkelurahan.EditValue.ToString().Trim(), unlimited,
+                                            limit.ToString().Replace(",", "."));
 
-                                using (OleDbCommand cmdadres = new OleDbCommand(sqladdres, cn))
-                                {
-                                    cmdadres.ExecuteNonQuery();
-                                }
+                                        String sqladdres = String.Format(@"INSERT INTO WTL2020_m1company.Shared.BusinessAddresses ([BusinessPartnerId], [Address], [PersonToContact1], [Phone1], [AliasName], [IsPrimary], [AddressId], [IsActive], [City], [Country])
+                                        VALUES ('{0}', '{1}', '{2}', '{3}', '{4}', 1, 'ADDRESS', 0, '-', '{5}')",
+                                            tkodetoko.EditValue.ToString().ToUpper().Trim(),
+                                            talamattoko.EditValue.ToString().ToUpper().Trim(),
+                                            tpemilik.EditValue.ToString().ToUpper().Trim(),
+                                            tnotelp.EditValue.ToString().ToUpper().Trim(),
+                                            tnamatoko.EditValue.ToString().ToUpper().Trim(),
+                                            ttglpengajuan.EditValue.ToString());
 
-                                using (OleDbCommand cmdper = new OleDbCommand(sqlper, cn))
-                                {
-                                    cmdper.ExecuteNonQuery();
+                                        String sqlper = String.Format(@"
+                                        INSERT INTO WTL2020_m1company.Shared.BusinessPartners 
+                                            (BusinessPartnerId, Name, PaymentTermId, IsActive, CompanyType)
+                                             VALUES ('{0}', '{1}', 'KREDIT30', 1, '{2}')",
+                                            tkodetoko.EditValue.ToString().ToUpper().Trim(),
+                                            tnamatoko.EditValue.ToString().ToUpper().Trim(),
+                                            tproduk.EditValue.ToString().ToUpper().Trim()
+                                        );
 
+
+                                        // EKSEKUSI DENGAN TRANSAKSI
+                                        new OleDbCommand(sql, cn, trx).ExecuteNonQuery();
+                                        new OleDbCommand(sqladdres, cn, trx).ExecuteNonQuery();
+                                        new OleDbCommand(sqlper, cn, trx).ExecuteNonQuery();
+
+                                        // KOMIT TRANSAKSI
+                                        trx.Commit();
+
+
+                                    }
+                                    catch (Exception ex)
+                                    {
+                                        trx.Rollback();
+                                      
+                                        var deleteMasterTokoURL = string.Format("{0}/delete-master-toko", classapi.geturlapi());
+                                        dynamic deleteMasterTokoObject = new ExpandoObject();
+                                        deleteMasterTokoObject.kodetoko = tkodetoko.EditValue.ToString().ToUpper().Trim();
+                                        string jsonDeleteToko = "";
+                                        jsonDeleteToko = JsonConvert.SerializeObject(deleteMasterTokoObject);
+                                        var objClintlogin = new HttpClient();
+                                        objClintlogin.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", apikeysimpen);
+                                        HttpResponseMessage responselogin = await objClintlogin.PostAsync(deleteMasterTokoURL, new StringContent(jsonDeleteToko, System.Text.Encoding.UTF8, "application/json"));
+                                       
+
+                                        if (responselogin.Content != null)
+                                        {
+
+                                        }
+
+                                        splashScreenManager1.CloseWaitForm();
+                                        MessageBox.Show("GAGAL INSERT DATA NOO BARU!\nSemua perubahan dibatalkan.\nDetail error: " + ex.Message,
+                                                        "Rollback Insert", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                                        return false;
+                                    }
                                 }
-                                if (dynamicJson.pakaisendiri == "0" && tnoktp.EditValue.ToString().Trim().Length == 16)
+                            if (dynamicJson.pakaisendiri == "0" && tnoktp.EditValue.ToString().Trim().Length == 16)
                                 {
                                   
 
@@ -727,6 +754,7 @@ namespace salesdesktop
                                                 client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", apikeysimpen);
 
                                                 HttpResponseMessage response = await client.GetAsync(urlcheck);
+                                                String sqlup = "";
                                                 if (response.IsSuccessStatusCode)
                                                 {
                                                     var responseData = await response.Content.ReadAsStringAsync();
@@ -739,7 +767,6 @@ namespace salesdesktop
                                                         string kdsales = salesResponse.kdsales;
 
                                                         // Query UPDATE berdasarkan jenis sales
-                                                        String sqlup = "";
 
                                                         if (jenissales == "TO")
                                                         {
@@ -796,8 +823,8 @@ namespace salesdesktop
 
                                                             // Lakukan update pada tabel BusinessPartners
                                                             String sqlperup = String.Format(@"update WTL2020_m1company.Shared.BusinessPartners 
-                                                            set Name='{0}' where BusinessPartnerId='{1}'",
-                                                            tnamatoko.EditValue.ToString().ToUpper().Trim(), tkodetoko.EditValue.ToString().ToUpper().Trim());
+                                                            set Name='{0}', CompanyType = '{1} where BusinessPartnerId='{2}'",
+                                                            tnamatoko.EditValue.ToString().ToUpper().Trim(), tproduk.EditValue.ToString().ToUpper().Trim(), tkodetoko.EditValue.ToString().ToUpper().Trim());
 
                                                             using (OleDbCommand cmdper = new OleDbCommand(sqlperup, cn))
                                                             {
@@ -818,9 +845,55 @@ namespace salesdesktop
                                                 }
                                                 else
                                                 {
-                                                    splashScreenManager1.CloseWaitForm();
-                                                    MessageBox.Show("Gagal memanggil API sales.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                                                    return false;
+
+                                                    sqlup = String.Format(@"update WTL2020_m1company.Shared.Customers
+                                                           set SalesmanId = '{0}', OriginalSalesmanId = '{0}',
+                                                           CustomerCategoryId = '{1}', CustCategoryId1 = '{1}',
+                                                           CustCategoryId2 = '{2}', CustCategoryId3 = '{3}',
+                                                           Area1 = '{4}', Area2 = '{5}', Area3 = '{6}', AreaId = '{6}',
+                                                           CreditLimitUnlimited ={7},CreditLimit ={8}
+                                                           where BusinessPartnerId = '{9}'",
+                                                        kdsales, custcategori1, custcategori2, custcategori3,
+                                                        idprop, idkab, tkelurahan.EditValue.ToString().Trim(),
+                                                        unlimited, limit.ToString().Replace(",", "."),
+                                                        tkodetoko.EditValue.ToString().ToUpper().Trim());
+
+                                                    using (OleDbCommand cmd = new OleDbCommand(sqlup, cn))
+                                                    {
+                                                        cmd.ExecuteNonQuery();
+                                                    }
+
+                                                    // Update BusinessAddresses
+                                                    String sqladdresup = String.Format(@"update WTL2020_m1company.Shared.BusinessAddresses 
+                                                       set [Address]='{0}',[PersonToContact1]='{1}',[Phone1]='{2}',
+                                                       [AliasName]='{3}',[Country]='{4}' where [BusinessPartnerId]='{5}'",
+                                                        talamattoko.EditValue.ToString().ToUpper().Trim(),
+                                                        tpemilik.EditValue.ToString().ToUpper().Trim(),
+                                                        tnotelp.EditValue.ToString().ToUpper().Trim(),
+                                                        tnamatoko.EditValue.ToString().ToUpper().Trim(),
+                                                        ttglpengajuan.EditValue.ToString(),
+                                                        tkodetoko.EditValue.ToString().ToUpper().Trim());
+
+                                                    using (OleDbCommand cmdadres = new OleDbCommand(sqladdresup, cn))
+                                                    {
+                                                        cmdadres.ExecuteNonQuery();
+                                                    }
+
+                                                    // Update BusinessPartners
+                                                    String sqlperup = String.Format(@"
+                                                     UPDATE WTL2020_m1company.Shared.BusinessPartners
+                                                        SET Name = '{0}', CompanyType = '{1}'
+                                                        WHERE BusinessPartnerId = '{2}'",
+                                                        tnamatoko.EditValue.ToString().ToUpper().Trim(),
+                                                        tproduk.EditValue.ToString().ToUpper().Trim(),
+                                                        tkodetoko.EditValue.ToString().ToUpper().Trim()
+                                                     );
+
+
+                                                    using (OleDbCommand cmdper = new OleDbCommand(sqlperup, cn))
+                                                    {
+                                                        cmdper.ExecuteNonQuery();
+                                                    }
                                                 }
 
                                             }
@@ -843,10 +916,10 @@ namespace salesdesktop
                             String sqlupdatenoo = String.Format(@"
                             UPDATE db_penghubung.dbo.tbnoo_sync 
                                 SET kodetoko = '{0}', namatoko = '{1}', alamattoko = '{2}', notelp = '{3}', klastoko = '{4}', limittoko = {5}, targetcall = {6}, harikunjungan = '{7}',noktp = '{8}', 
-                                namaktp = '{9}', alamatktp = '{10}', pakaisendiri = '{11}' WHERE nopengajuan = '{12}'", tkodetoko.EditValue.ToString().ToUpper().Trim(),tnamatoko.EditValue.ToString().ToUpper().Trim(),
+                                namaktp = '{9}', alamatktp = '{10}', pakaisendiri = '{11}',produk_handle = '{12}' WHERE nopengajuan = '{13}'", tkodetoko.EditValue.ToString().ToUpper().Trim(),tnamatoko.EditValue.ToString().ToUpper().Trim(),
                                 talamattoko.EditValue.ToString().ToUpper().Trim(),tnotelp.EditValue.ToString().ToUpper().Trim(), tklasifikasi.EditValue.ToString().ToUpper().Trim(), tlimit.EditValue.ToString().Replace(",", "."),
                                 tcall.EditValue.ToString().Replace(",", "."), thari.EditValue.ToString().ToUpper().Trim(), tnoktp.EditValue.ToString().ToUpper().Trim(),   
-                                tnamaktp.EditValue.ToString().ToUpper().Trim(), talamatktp.EditValue.ToString().ToUpper().Trim(),tpribadi.EditValue.ToString().ToUpper().Trim(),  
+                                tnamaktp.EditValue.ToString().ToUpper().Trim(), talamatktp.EditValue.ToString().ToUpper().Trim(),tpribadi.EditValue.ToString().ToUpper().Trim(), tproduk.EditValue.ToString().ToUpper().Trim(),
                                 tnopengajuan.EditValue.ToString()
                              );
 
@@ -1008,6 +1081,8 @@ namespace salesdesktop
             //  tfoto3.LoadAsync(String.Format(@"{0}", fotopemilik));
 
             loaddata0();
+            tnamatoko.EditValueChanged += Tnamatoko_EditValueChanged;
+    
 
         }
 
@@ -1184,6 +1259,20 @@ namespace salesdesktop
 
             await Task.WhenAll(uploadData());
         }
+
+        private void Tnamatoko_EditValueChanged(object sender, EventArgs e)
+        {
+            if (tnamatoko.EditValue != null)
+            {
+                string isi = tnamatoko.EditValue.ToString();
+                if (isi.Length > 50)
+                {
+                    MessageBox.Show("Nama toko tidak boleh lebih dari 50 karakter!", "Peringatan", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    tnamatoko.EditValue = isi.Substring(0, 50);
+                }
+            }
+        }
+
 
         private void tkelurahan_EditValueChanged(object sender, EventArgs e)
         {
@@ -1403,6 +1492,26 @@ namespace salesdesktop
         }
 
         private void textEdit2_EditValueChanged_1(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label24_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void tmaps_Load(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label12_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label2_Click(object sender, EventArgs e)
         {
 
         }
